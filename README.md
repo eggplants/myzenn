@@ -2,7 +2,7 @@
 
 My Zenn Articles
 
-## Migration from Qiita
+<details><summary>Migration from Qiita</summary>
 
 ```bash
 gh repo create myzenn --public -y
@@ -22,11 +22,16 @@ git push --set-upstream origin master ||
 git push --set-upstream origin main
 ```
 
-## Preview
+</details>
+
+## Development
 
 ```bash
-xdg-open http://localhost:8000
-npx zenn preview
+mise install
+mise run init
+
+# Preview at http://localhost:8000
+mise run preview
 ```
 
 ## Connect gh repo with Zenn

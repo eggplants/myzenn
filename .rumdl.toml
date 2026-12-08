@@ -1,0 +1,6 @@
+[global]
+disable = ["MD013", "MD014", "MD034"]
+exclude = ["node_modules", "articles/qiita-*.md", "articles/d067b92cbf1988819da7.md"]
+
+[MD033]
+allowed-elements = ["details", "summary"]

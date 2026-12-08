@@ -1,0 +1,50 @@
+[settings]
+minimum_release_age = "7d"
+
+[tools]
+actionlint = "latest"
+node = "24"
+pinact = "latest"  # [skip ci]
+pnpm = "12"
+rumdl = "latest"
+shellcheck = "latest"
+
+[tasks.init]
+description = "Install dependencies and the git pre-commit hook"
+run = ["pnpm install", "mise generate git-pre-commit --write --task pre-commit"]
+
+[tasks.preview]
+description = "Preview the articles and books at http://localhost:8000"
+run = "pnpm exec zenn preview"
+
+[tasks.fmt]
+description = "Format Markdown"
+depends = ["fmt:*"]
+
+[tasks."fmt:md"]
+description = "Format Markdown with rumdl"
+run = "rumdl fmt ."
+
+[tasks.lint]
+description = "Lint Markdown and the GitHub Actions workflows"
+depends = ["lint:*"]
+
+[tasks."lint:md"]
+description = "Lint Markdown with rumdl"
+run = "rumdl check ."
+
+[tasks."lint:actions"]
+description = "Lint the GitHub Actions workflows with actionlint (and shellcheck)"
+run = "actionlint .github/workflows/*.yml"
+
+[tasks.pre-commit]
+description = "Run before every commit (git hook)"
+depends = ["lint"]
+
+[tasks.ci]
+description = "Install dependencies, then lint (what CI runs)"
+run = ["pnpm install --frozen-lockfile", "mise run lint"]
+
+[tasks.pinup]
+description = "Update the pinned action digests"
+run = "pinact run -u --min-age 7"
