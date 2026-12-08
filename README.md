@@ -1,5 +1,7 @@
 # MyZenn
 
+[![ci](https://github.com/eggplants/myzenn/actions/workflows/ci.yml/badge.svg)](https://github.com/eggplants/myzenn/actions/workflows/ci.yml)
+
 My Zenn Articles
 
 <details><summary>Migration from Qiita</summary>
