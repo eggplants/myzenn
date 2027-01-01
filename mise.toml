@@ -5,10 +5,10 @@ minimum_release_age = "7d"
 actionlint = "1.7.12"
 node = "24"
 # https://github.com/yarnpkg/berry/issues/7182
-"npm:renovate" = { version = "45.47.1", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }  # [skip ci]
+"npm:renovate" = { version = "45.52.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }  # [skip ci]
 pinact = "5.0.2"  # [skip ci]
 pnpm = "12"
-rumdl = "0.4.3"
+rumdl = "0.4.4"
 shellcheck = "0.12.0"
 
 [tasks.init]
